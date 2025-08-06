@@ -1,0 +1,76 @@
+{% extends 'accounts/base.html' %}
+
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(to right, #e0eafc, #cfdef3);
+        margin: 0;
+        padding: 20px;
+    }
+
+    .event-detail {
+        max-width: 700px;
+        margin: 50px auto;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .event-detail h2 {
+    font-size: 2.2rem;
+    color: #1e3c72; /* fallback */
+    background: linear-gradient(to right, #1e3c72, #2a5298);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text; /* optional for Firefox (may not work reliably) */
+}
+
+
+
+    .event-detail p {
+        font-size: 1.1rem;
+        color: #444;
+        margin-bottom: 15px;
+        line-height: 1.6;
+    }
+
+    .event-detail strong {
+        color: #2a5298;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 30px;
+        background: linear-gradient(to right, #667eea, #764ba2);
+        color: white;
+        padding: 10px 18px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: background 0.3s ease;
+    }
+
+    .back-link:hover {
+        background: linear-gradient(to right, #556cd6, #5e3f91);
+    }
+</style>
+
+<div class="event-detail" style="text-align: center;">
+    <h2 style="font-size: 2.5rem;">{{ event.title }}</h2>
+    <p><strong>Date:</strong> {{ event.date }}</p>
+    <p><strong>Time:</strong> {{ event.time }}</p>
+
+    {% if event.image %}
+        <img src="{{ event.image.url }}" alt="Event Image" style="max-width: 90%; height: auto; border-radius: 10px; margin-top: 20px;">
+    {% endif %}
+
+    <p style="margin-top: 20px;"><strong>Description:</strong></p>
+    <p>{{ event.description }}</p>
+    <p><strong>Posted by:</strong> {{ event.posted_by }}</p>
+    <a href="{% url 'event_list' %}">← Back to Event List</a>
+</div>
+{% endblock %}

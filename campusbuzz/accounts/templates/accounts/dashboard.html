@@ -1,0 +1,54 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+{% block title %}My Events{% endblock %}
+
+{% block content %}
+<div style="text-align: center; margin-bottom: 40px;">
+<h2 style="
+  font-size: 2.5rem;
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 30px;
+  display: inline-block;
+">
+  📅 My Event Schedule
+</h2>
+
+
+    <a href="{% url 'create_event' %}" style="margin-top: 20px; display: inline-block; background: linear-gradient(to right, #1e3c72, #2a5298); color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold;">
+        + Create New Event
+    </a>
+</div>
+
+{% if events %}
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+    {% for event in events %}
+    {% if event.date < today %}
+    <!-- Passed Event -->
+    <div style="background-color: #fff5f5; border-left: 5px solid #dc3545; padding: 20px; border-radius: 12px; box-shadow: 0 6px 12px rgba(0,0,0,0.1);">
+        <h3 style="color: #dc3545; font-size: 1.5rem;">{{ event.title }}</h3>
+        <span style="background-color: #dc3545; color: white; padding: 4px 10px; font-size: 0.8rem; border-radius: 20px;">Passed</span>
+        <p style="margin-top: 10px;"><strong>Date:</strong> {{ event.date }}</p>
+        <p><strong>Time:</strong> {{ event.time }}</p>
+        <a href="{% url 'event_detail' event.id %}" style="margin-top: 10px; display: inline-block; background-color: #dc3545; color: white; padding: 8px 14px; border-radius: 5px; text-decoration: none;">View Details</a>
+    </div>
+    {% else %}
+    <!-- Upcoming Event -->
+    <div style="background-color: #f0fff4; border-left: 5px solid #28a745; padding: 20px; border-radius: 12px; box-shadow: 0 6px 12px rgba(0,0,0,0.1);">
+        <h3 style="color: #28a745; font-size: 1.5rem;">{{ event.title }}</h3>
+        <span style="background-color: #28a745; color: white; padding: 4px 10px; font-size: 0.8rem; border-radius: 20px;">Upcoming</span>
+        <p style="margin-top: 10px;"><strong>Date:</strong> {{ event.date }}</p>
+        <p><strong>Time:</strong> {{ event.time }}</p>
+        <a href="{% url 'event_detail' event.id %}" style="margin-top: 10px; display: inline-block; background-color: #28a745; color: white; padding: 8px 14px; border-radius: 5px; text-decoration: none;">View Details</a>
+    </div>
+    {% endif %}
+    {% endfor %}
+</div>
+{% else %}
+    <p style="text-align:center; font-size: 1.2rem; color: #888;">No events created yet.</p>
+{% endif %}
+{% endblock %}
